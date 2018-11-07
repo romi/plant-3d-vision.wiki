@@ -42,6 +42,13 @@ We would probably need an "OMERO" tab to:
 2. change the URL and port (change the used OMERO database);
 3. change the user logged to the OMERO database;
 
+# Available reconstruction algorithms:
+We here describe the reconstruction algorithms available:
+* `ROI_mask`: compute masks defining the pixels related to the observed plant;
+* `space carving`: ;
+* `skeleton`: ;
+* `spanning_tree`: ;
+* `colmaps`: ;
 
 # Global workflow:
 We here fully describe the workflow, especially what may be hidden to the user.
@@ -62,3 +69,4 @@ dataset_2018-11-07_16:10:30
 ```
 
 ## OMERO database organisation:
+We here describe how the "folder organisation" is mapped to the OMERO database.
