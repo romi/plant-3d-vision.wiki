@@ -37,6 +37,28 @@ This is the final scenario we want to set up.
    3. he or she defines its settings,
    4. he or she start this step by clicking a "quantify" button;
 
+We would probably need an "OMERO" tab to:
+1. select/change the "group" to which the dataset should be sent to;
+2. change the URL and port (change the used OMERO database);
+3. change the user logged to the OMERO database;
+
 
 # Global workflow:
 We here fully describe the workflow, especially what may be hidden to the user.
+
+## Folder organisation:
+Each image of the biological dataset is named `img_###.ext`, where `###` is a number corresponding to their order of acquisition and `ext` the image file format.
+Each **biological dataset** is saved in a separate folder named `dataset_YYYY-MM-DD_hh:mm:ss`.
+The **raw images** are all saved under an `images` folder.
+All intermediary images, such as masks, are saved under a separate folder named `mask`.
+
+_Example_:
+```
+dataset_2018-11-07_16:10:30
+|-images: img_000.jpg, img_001.jpg, ...
+|-space_carving:
+|-masks:
+|-colmaps:
+```
+
+## OMERO database organisation:
