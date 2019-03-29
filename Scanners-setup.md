@@ -60,7 +60,13 @@ $132=100.000 (z max travel, mm)
 Regular (not upside-down as in Lyon-1) mount of the CNC on the aluminium frame.
 
 ### Firmware
+We upgraded the Grbl firmware to v1.1f, and had to apply the following modifications:
+- $20=1, to activate the "soft limits", _ie_. to respect `Max Travel` in X, Y & Z;
+- $130=780, to limit the X-axis travel to 780mm;
+- $131=790, to limit the Y-axis travel to 790mm;
+- $132=150, to limit the Z-axis travel to 150mm;
 
+ 
 29/03/2019: Grbl 1.1f
 ```
 $0=10
