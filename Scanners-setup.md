@@ -60,15 +60,26 @@ $132=100.000 (z max travel, mm)
 Regular (not upside-down as in Lyon-1) mount of the CNC on the aluminium frame.
 
 ### Firmware
-We upgraded the Grbl firmware to v1.1f, and had to apply the following modifications:
-- $20=1, to activate the "soft limits", _ie_. to respect `Max Travel` in X, Y & Z;
-- $130=780, to limit the X-axis travel to 780mm;
-- $131=790, to limit the Y-axis travel to 790mm;
-- $132=150, to limit the Z-axis travel to 150mm;
+We upgraded the Grbl firmware to v1.1f to benefit from the changes and upgrades with the new firmware.
 
+We applied the following modifications:
+1. Set travel limits:
+    - `$20=1`, to activate the "soft limits", _ie_. to respect `Max Travel` in X, Y & Z;
+    - `$130=780`, to limit the X-axis travel to 780mm;
+    - `$131=790`, to limit the Y-axis travel to 790mm;
+    - `$132=150`, to limit the Z-axis travel to 150mm;
+2. Set movement directions:
+3. Set axis movement speed (mm/min):
+    - `$25=8000`, initial homing speed, _ie_. speed when preforming the first "search" for homing limit switches;
+    - `$110=8000`, speed of the X-axis;
+    - `$111=8000`, speed of the Y-axis;
+    - `$112=1000`, speed of the Z-axis;
  
-29/03/2019: Grbl 1.1f
+Here is the full setting list as returned by the `$$` command when connected to Grbl (29/03/2019):
 ```
+Grbl 1.1f ['$' for help]
+[MSG:'$H'|'$X' to unlock]
+ok
 $0=10
 $1=255
 $2=0
