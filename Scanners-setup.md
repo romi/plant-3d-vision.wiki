@@ -63,17 +63,17 @@ Regular (not upside-down as in Lyon-1) mount of the CNC on the aluminium frame.
 We upgraded the Grbl firmware to v1.1f to benefit from the changes and upgrades with the new firmware.
 
 We applied the following modifications:
-#. Set travel limits:
+1. Set travel limits:
     - `$20=1`, to activate the "soft limits", _ie_. to respect `Max Travel` in X, Y & Z;
     - `$130=780`, to limit the X-axis travel to 780mm;
     - `$131=790`, to limit the Y-axis travel to 790mm;
     - `$132=150`, to limit the Z-axis travel to 150mm;
-#. Activate homing cycle:
+2. Activate homing cycle:
     - `$20=1`, to enable homing, _ie_. allow to find a consistent initial position; 
-#. Set movement directions, use the [mask table](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration#2--step-port-invert-mask) to select the right value:
+3. Set movement directions, use the [mask table](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration#2--step-port-invert-mask) to select the right value:
     - `$3=0`, axis directions;
     - `$23=3`, homing direction;
-#. Set maximum speed (mm/min):
+4. Set maximum speed (mm/min):
     - `$25=8000`, initial homing speed, _ie_. speed when performing the first "search" for origin limit switches;
     - `$110=8000`, max speed of the X-axis;
     - `$111=8000`, max speed of the Y-axis;
