@@ -69,16 +69,20 @@ We applied the following modifications:
     - `$131=790`, to limit the Y-axis travel to 790mm;
     - `$132=150`, to limit the Z-axis travel to 150mm;
 2. Activate homing cycle:
-    - `$20=1`, to enable homing, _ie_. allow to find a consistent initial position; 
+    - `$22=1`, to enable homing, _ie_. allow to find a consistent initial position; 
 3. Set movement directions, use the [mask table](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration#2--step-port-invert-mask) to select the right value:
     - `$3=0`, axis directions;
     - `$23=3`, homing direction;
 4. Set maximum speed (mm/min):
-    - `$25=8000`, initial homing speed, _ie_. speed when performing the first "search" for origin limit switches;
+    - `$25=5000`, initial homing speed, _ie_. speed when performing the first "search" for origin limit switches;
     - `$110=8000`, max speed of the X-axis;
     - `$111=8000`, max speed of the Y-axis;
     - `$112=1000`, max speed of the Z-axis;
- 
+5. Set acceleration values (mm/s^2):
+    - `$120=100`, acceleration for X-axis; 
+    - `$121=100`, acceleration for Y-axis; 
+    - `$122=50`, acceleration for Z-axis; 
+
 Here is the full setting list as returned by the `$$` command when connected to Grbl (29/03/2019):
 ```
 Grbl 1.1f ['$' for help]
