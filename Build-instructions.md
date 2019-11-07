@@ -32,9 +32,16 @@ If you want, you can add a 24V fan to cool the shield. Uses the 24V pins on the 
 
 ![Optional fan mount](https://dzevsq2emy08i.cloudfront.net/paperclip/project_instruction_image_uploaded_images/727/original/1129.jpg?1424475663)
 
+Loosen the screws in the power terminal of the gShield and insert the red twisted pair into Vmot and the black twisted pair into Gnd.
+
 ### Connect Limit Switches to gShield
 
 Crimp the white ends of each limit switch wire pair. **The order of the white wires from left to right is X, Y, Z. The first, sixth, and eighth slots are left EMPTY.**
 
 ![Limit switches wiring diagram](http://x-carve-instructions.inventables.com/xcarve2015/step14/wiring-diagram-limit-switches.jpg)
 
+### Power the gShield
+
+Loosen the screws in the power terminal of the gShield and insert the red twisted pair into Vmot and the black twisted pair into Gnd. This is similar to the optional 24V fan.
+
+Note: this will also power the Arduino.
