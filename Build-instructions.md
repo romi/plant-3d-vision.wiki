@@ -40,6 +40,12 @@ Crimp the white ends of each limit switch wire pair. **The order of the white wi
 
 ![Limit switches wiring diagram](http://x-carve-instructions.inventables.com/xcarve2015/step14/wiring-diagram-limit-switches.jpg)
 
+Pin mapping:
+* D9: x-limit (red)
+* D10: y-limit (red)
+* D12: z-limit (red)
+* GND: ground (all 3)
+
 ### Power the gShield
 
 Loosen the screws in the power terminal of the gShield and insert the red twisted pair into Vmot and the black twisted pair into Gnd. This is similar to the optional 24V fan.
