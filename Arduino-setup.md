@@ -55,7 +55,12 @@ Grbl 1.1f ['$' for help]
 
 ## Getting help
 
-You can type `$` to get help.
+You can type `$` (and press enter) to get help.
+You should not see any local echo of the `$` and enter. Grbl should respond with:
+```
+[HLP:$$ $# $G $I $N $x=val $Nx=line $J=line $SLP $C $X $H ~ ! ? ctrl-x]
+ok
+```
 
 ## Accessing the saved configuration
 
@@ -129,3 +134,5 @@ This invert mask setting works exactly like the step port invert mask and stores
 This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease slower into motion, while a higher value yields tighter moves and reaches the desired feed rates much quicker. Much like the max rate setting, each axis has its own acceleration value and are independent of each other. This means that a multi-axis motion will only accelerate as quickly as the lowest contributing axis can.
 
 Again, like the max rate setting, the simplest way to determine the values for this setting is to individually test each axis with slowly increasing values until the motor stalls. Then finalize your acceleration setting with a value 10-20% below this absolute max value. This should account for wear, friction, and mass inertia. We highly recommend that you dry test some G-code programs with your new settings before committing to them. Sometimes the loading on your machine is different when moving in all axes together.
+
+For example you can send `$120=100.0` to set the X axis acceleration rate to 100 mm/second².
