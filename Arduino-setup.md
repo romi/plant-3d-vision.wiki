@@ -1,0 +1,23 @@
+# Connecting to arduino
+First you need to find  which USB port your arduino is connect to. 
+To do so, you can use ``dmesg -w``:
+1. make sure the usb cable from the arduino is unplugged
+2. run ``dmesg -w`` in a terminal
+3. connect the usb and see something like:
+```bash
+[70480.940181] usb 1-2: new full-speed USB device number 31 using xhci_hcd
+[70481.090857] usb 1-2: New USB device found, idVendor=2a03, idProduct=0043, bcdDevice= 0.01
+[70481.090862] usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=220
+[70481.090865] usb 1-2: Product: Arduino Uno
+[70481.090868] usb 1-2: Manufacturer: Arduino Srl            
+[70481.090871] usb 1-2: SerialNumber: 554313131383512001F0
+[70481.093408] cdc_acm 1-2:1.0: ttyACM0: USB ACM device
+```
+The important info here is ``ttyACM0``!
+
+Then you can use [picocom](https://github.com/npat-efault/picocom) to connect to the arduino:
+```bash
+picocom /dev/ttyACM0 -b 115200
+```
+
+Note: `-b 115200` is the baudrate of the connection, read the [picocom man page](https://linux.die.net/man/8/picocom) for more info.
