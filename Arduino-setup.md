@@ -54,3 +54,31 @@ Grbl 1.1f ['$' for help]
 # Homing the X-carve
 
 Once you are sure that everything is connected properly (especially the limit switches) you can try to "home" the X-Carve manually using `$H` in the previous terminal connected to Grbl.
+**WARNING:** be ready to use the emergency stop button in case the axes move in the opposite direction of your limit switches!
+In such case, see [grbl configuration](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration) man page to edit the 
+direction port (change the value of `$3`).
+
+Notes: f you don't see anything when you type the commands, its perfectly normal!
+
+## Change homing direction:
+
+This setting inverts the direction signal for each axis. By default, Grbl assumes that the axes move in a positive direction when the direction pin signal is low, and a negative direction when the pin is high. Often, axes don't move this way with some machines. This setting will invert the direction pin signal for those axes that move the opposite way.
+
+This invert mask setting works exactly like the step port invert mask and stores which axes to invert as bit flags. To configure this setting, you simply need to send the value for the axes you want to invert. Use the table above. For example, if want to invert the Y axis direction only, you'd send `$3=2` to Grbl and the setting should now read `$3=2 (dir port invert mask:00000010)`
+
+| Setting Value | Mask |Invert X | Invert Y | Invert Z |
+|:-------------:|:----:|:-------:|:--------:|:--------:|
+| 0 | 00000000 |N | N | N |
+| 1 | 00000001 |Y | N | N |
+| 2 | 00000010 |N | Y | N |
+| 3 | 00000011 |Y | Y | N |
+| 4 | 00000100 |N | N | Y |
+| 5 | 00000101 |Y | N | Y |
+| 6 | 00000110 |N | Y | Y |
+| 7 | 00000111 |Y | Y | Y |
+
+## Edit the acceleration rates values `$120`, `$121` & `$123`
+
+This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease slower into motion, while a higher value yields tighter moves and reaches the desired feed rates much quicker. Much like the max rate setting, each axis has its own acceleration value and are independent of each other. This means that a multi-axis motion will only accelerate as quickly as the lowest contributing axis can.
+
+Again, like the max rate setting, the simplest way to determine the values for this setting is to individually test each axis with slowly increasing values until the motor stalls. Then finalize your acceleration setting with a value 10-20% below this absolute max value. This should account for wear, friction, and mass inertia. We highly recommend that you dry test some G-code programs with your new settings before committing to them. Sometimes the loading on your machine is different when moving in all axes together.
