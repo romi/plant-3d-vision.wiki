@@ -51,14 +51,61 @@ Grbl 1.1f ['$' for help]
 [MSG:'$H'|'$X' to unlock]
 ```
 
-# Homing the X-carve
+# Using Grbl:
+
+## Getting help
+
+You can type `$` to get help.
+
+## Accessing the saved configuration
+
+To access the saved configuration, type `$$` to obtain the parameter values. For example our config is:
+```
+$0=10
+$1=255
+$2=0
+$3=5
+$4=0
+$5=0
+$6=0
+$10=1
+$11=0.020
+$12=0.002
+$13=0
+$20=1
+$21=0
+$22=1
+$23=0
+$24=25.000
+$25=5000.000
+$26=250
+$27=1.000
+$30=12000
+$31=0
+$32=0
+$100=40.000
+$101=40.000
+$102=188.947
+$110=8000.000
+$111=8000.000
+$112=1000.000
+$120=100.000
+$121=100.000
+$122=50.000
+$130=780.000
+$131=790.000
+$132=150.000
+```
+
+## Homing the X-carve
 
 Once you are sure that everything is connected properly (especially the limit switches) you can try to "home" the X-Carve manually using `$H` in the previous terminal connected to Grbl.
+
 **WARNING:** be ready to use the emergency stop button in case the axes move in the opposite direction of your limit switches!
 In such case, see [grbl configuration](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration) man page to edit the 
 direction port (change the value of `$3`).
 
-Notes: f you don't see anything when you type the commands, its perfectly normal!
+Notes: If you don't see anything when you type the commands, its perfectly normal!
 
 ## Change homing direction:
 
