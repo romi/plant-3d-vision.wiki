@@ -21,3 +21,36 @@ picocom /dev/ttyACM0 -b 115200
 ```
 
 Note: `-b 115200` is the baudrate of the connection, read the [picocom man page](https://linux.die.net/man/8/picocom) for more info.
+
+Once connected you should see something like:
+```bash
+picocom v2.2
+
+port is        : /dev/ttyACM0
+flowcontrol    : none
+baudrate is    : 115200
+parity is      : none
+databits are   : 8
+stopbits are   : 1
+escape is      : C-a
+local echo is  : no
+noinit is      : no
+noreset is     : no
+nolock is      : no
+send_cmd is    : sz -vv
+receive_cmd is : rz -vv -E
+imap is        : 
+omap is        : 
+emap is        : crcrlf,delbs,
+
+Type [C-a] [C-h] to see available commands
+
+Terminal ready
+
+Grbl 1.1f ['$' for help]
+[MSG:'$H'|'$X' to unlock]
+```
+
+# Homing the X-carve
+
+Once you are sure that everything is connected properly (especially the limit switches) you can try to "home" the X-Carve manually using `$H` in the previous terminal connected to Grbl.
