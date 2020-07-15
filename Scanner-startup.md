@@ -1,6 +1,7 @@
-## Get the arduino ready
+## Connect the hardware to the controller
 
-### Finding the right port
+### Finding the USB port
+To identify the USB port used to pilot the CNC & the gimbal follow this procedure:
 
 1. make sure the usb cable from the arduino is unplugged
 2. run ``dmesg -w`` in a terminal
@@ -16,9 +17,24 @@
 ```
 The important info here is ``ttyACM0``!
 
-Edit the `Scan.scanner.cnc_args` section of the TOML configuration file from `romiscanner/config/hardware_scan.toml` to read:
+
+### Defines USB port controlling the CNC
+Follow the [finding the USB port](finding-the-usb-port) using the USB cable attached to the Arduino.
+Then edit the `Scan.scanner.cnc_args` section of the TOML configuration file from `romiscanner/config/hardware_scan.toml` with the correct USB port value:
 ```toml
 [Scan.scanner.cnc_args] # These are kwargs passed to the CNC constructor
 homing = true
 port = "/dev/ttyACM0"
 ```
+
+### Defines USB port controlling the Gimbal
+Follow the [finding the USB port](finding-the-usb-port) using the USB cable attached to the Arduino.
+Edit the `Scan.scanner.gimbal_args` section of the TOML configuration file from `romiscanner/config/hardware_scan.toml` with the correct USB port value:
+```toml
+[Scan.scanner.gimbal_args]
+port = "/dev/ttyACM1"
+has_tilt = false
+zero_pan = 145
+```
+
+
