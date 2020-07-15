@@ -38,3 +38,20 @@ zero_pan = 145
 ```
 
 
+## Setup a database
+If you don't have a database yet, you have to initialize one, *e.g.* in the `~/ROMI/DB` path:
+```
+export ROMI_DB=~/ROMI/DB
+mkdir -p $ROMI_DB
+cd $ROMI_DB
+touch romidb
+```
+
+
+## Start a scan task
+Once the setup is OK, you can launch a `Scan` task with:
+```bash
+romi_run_task Scan $ROMI_DB/myscan_001 --config romiscan/config/hardware_scan.toml
+```
+
+This will create a scan `myscan_001` in the DB!
