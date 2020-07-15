@@ -51,6 +51,19 @@ Grbl 1.1f ['$' for help]
 [MSG:'$H'|'$X' to unlock]
 ```
 
+**Troubleshooting:**
+
+If you get an error about permission access:
+Check in what group you are with:
+```bash
+groups ${USER}
+```
+If you are not in `dialout`:
+```bash
+sudo gpasswd --add ${USER} dialout
+```
+Then log out and back in to see changes!
+
 # Using Grbl:
 
 ## Getting help
