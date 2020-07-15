@@ -22,8 +22,7 @@ The important info here is ``ttyACM0``!
 Follow the [finding the USB port](finding-the-usb-port) using the USB cable attached to the Arduino.
 Then edit the `Scan.scanner.cnc_args` section of the TOML configuration file from `romiscanner/config/hardware_scan.toml` with the correct USB port value:
 ```toml
-[Scan.scanner.cnc_args] # These are kwargs passed to the CNC constructor
-homing = true
+[Scan.scanner.cnc] # These are kwargs passed to the CNC constructor
 port = "/dev/ttyACM0"
 ```
 
@@ -31,10 +30,8 @@ port = "/dev/ttyACM0"
 Follow the [finding the USB port](finding-the-usb-port) using the USB cable attached to the Arduino.
 Edit the `Scan.scanner.gimbal_args` section of the TOML configuration file from `romiscanner/config/hardware_scan.toml` with the correct USB port value:
 ```toml
-[Scan.scanner.gimbal_args]
+[Scan.scanner.gimbal]
 port = "/dev/ttyACM1"
-has_tilt = false
-zero_pan = 145
 ```
 
 
@@ -46,6 +43,10 @@ mkdir -p $ROMI_DB
 cd $ROMI_DB
 touch romidb
 ```
+
+
+## Connect to the rovercam network
+If you use the wPiZero to take pictures, use your wifi to connect to the `rovercam` network.
 
 
 ## Start a scan task
