@@ -51,7 +51,7 @@ touch romidb
 ## Start a scan task
 Once the setup is OK, you can launch a `Scan` task with:
 ```bash
-romi_run_task Scan $ROMI_DB/myscan_001 --config romiscan/config/hardware_scan.toml
+romi_run_task Scan $ROMI_DB/myscan_001 --config romiscanner/config/hardware_scan.toml
 ```
 
 This will create a scan `myscan_001` in the DB!
