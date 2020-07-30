@@ -7,6 +7,9 @@ We here gather some of the instructions necessary to build the 3D scanner. Since
 
 ## gShield
 
+Source:
+https://synthetos.com/project/grblshield
+
 ### Wire the Stepper Cable to the gShield
 
 Once you’ve determined which stepper cable belongs to which axis you can wire them into the gShield. First loosen all of the screws on the gShield (they will jump a thread when they are fully loose, but they won’t come out of the terminal blocks.)
